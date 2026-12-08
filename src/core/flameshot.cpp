@@ -78,6 +78,11 @@ void raiseAboveMenuBar(QWidget* widget)
 #include "widgets/uploadhistory.h"
 #endif
 
+#ifdef ENABLE_REMOTE_UPLOAD
+#include "remoteupload/remoteuploadconfig.h"
+#include "remoteupload/remoteuploader.h"
+#endif
+
 #include <QApplication>
 #include <QBuffer>
 #include <QDebug>
@@ -540,6 +545,35 @@ void Flameshot::exportCapture(const QPixmap& capture,
                   widget->showPostUploadDialog();
               }
           });
+    }
+#endif
+
+#ifdef ENABLE_REMOTE_UPLOAD
+    bool remoteUpload =
+      (tasks & CR::REMOTE_UPLOAD) || ((tasks & (CR::SAVE | CR::COPY)) &&
+                                      RemoteUploadConfig::load().autoUpload);
+    if (remoteUpload) {
+        // captureTaken is emitted when the upload ends, so a non-daemon
+        // instance does not exit in the middle of it
+        auto* uploader = new RemoteUploader(this);
+        QObject::connect(
+          uploader,
+          &RemoteUploader::finished,
+          this,
+          [this, capture, tasks](bool ok, const QString& message) {
+              if (ok) {
+                  FlameshotDaemon::copyToClipboard(
+                    message, tr("Uploaded, URL copied to clipboard."));
+                  AbstractLogger::info(AbstractLogger::Stderr) << message;
+              } else {
+                  AbstractLogger::error() << message;
+              }
+              if (!(tasks & CR::UPLOAD)) {
+                  emit captureTaken(capture);
+              }
+          });
+        uploader->uploadCapture(capture);
+        return;
     }
 #endif
 

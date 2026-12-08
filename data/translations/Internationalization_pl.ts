@@ -639,6 +639,10 @@ Rozwiąż błędy ręcznie w pliku konfiguracyjnym.</translation>
         <source>&lt;b&gt;Configuration file has errors. Resolve them before continuing.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Plik konfiguracyjny zawiera błędy. Rozwiąż je przed kontynuowaniem.&lt;/b&gt;</translation>
     </message>
+    <message>
+        <source>Server Upload</source>
+        <translation>Upload na serwer</translation>
+    </message>
 </context>
 <context>
     <name>Controller</name>
@@ -804,6 +808,10 @@ Rozwiąż błędy ręcznie w pliku konfiguracyjnym.</translation>
         <location filename="../../src/core/flameshot.cpp" line="441"/>
         <source>URL copied to clipboard.</source>
         <translation>Adres URL został skopiowany do schowka.</translation>
+    </message>
+    <message>
+        <source>Uploaded, URL copied to clipboard.</source>
+        <translation>Wysłano, URL skopiowany do schowka.</translation>
     </message>
 </context>
 <context>
@@ -2343,6 +2351,10 @@ Może być konieczne opuszczenie znaku &apos;#&apos; jak np.: &apos;\#FFF&apos;<
         <source>Change the tool&apos;s thickness</source>
         <translation type="vanished">Zmień grubość narzędzia</translation>
     </message>
+    <message>
+        <source> (host key not in ~/.ssh/known_hosts - connect once with ssh or allow untrusted servers)</source>
+        <translation> (brak klucza hosta w ~/.ssh/known_hosts - połącz się raz przez ssh albo zezwól na niezaufane serwery)</translation>
+    </message>
 </context>
 <context>
     <name>RectangleTool</name>
@@ -3370,6 +3382,135 @@ Może być konieczne opuszczenie znaku &apos;#&apos; jak np.: &apos;\#FFF&apos;<
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/swatch.cpp" line="864"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
+    </message>
+</context>
+<context>
+    <name>RemoteUploadConf</name>
+    <message>
+        <source>Upload every screenshot automatically (after save or copy) and put its URL in the clipboard</source>
+        <translation>Automatycznie wysyłaj każdy zrzut (po zapisaniu lub skopiowaniu) i umieszczaj jego URL w schowku</translation>
+    </message>
+    <message>
+        <source>FTP (unencrypted)</source>
+        <translation>FTP (bez szyfrowania)</translation>
+    </message>
+    <message>
+        <source>FTPS (explicit TLS)</source>
+        <translation>FTPS (jawny TLS)</translation>
+    </message>
+    <message>
+        <source>FTPS (implicit TLS)</source>
+        <translation>FTPS (niejawny TLS)</translation>
+    </message>
+    <message>
+        <source>SFTP (SSH)</source>
+        <translation>SFTP (SSH)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokół:</translation>
+    </message>
+    <message>
+        <source>Server:</source>
+        <translation>Serwer:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Login:</source>
+        <translation>Login:</translation>
+    </message>
+    <message>
+        <source>stored in the system keychain</source>
+        <translation>przechowywane w systemowym pęku kluczy</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Hasło:</translation>
+    </message>
+    <message>
+        <source>Directory on the server. A path starting with / is absolute, otherwise it is relative to the login directory. Missing directories are created.</source>
+        <translation>Katalog na serwerze. Ścieżka zaczynająca się od / jest bezwzględna, w przeciwnym razie względna wobec katalogu logowania. Brakujące katalogi zostaną utworzone.</translation>
+    </message>
+    <message>
+        <source>Remote directory:</source>
+        <translation>Katalog zdalny:</translation>
+    </message>
+    <message>
+        <source>Public address of the remote directory. The file name is appended to it and the result is copied to the clipboard.</source>
+        <translation>Publiczny adres katalogu zdalnego. Dopisywana jest do niego nazwa pliku, a wynik trafia do schowka.</translation>
+    </message>
+    <message>
+        <source>Public URL:</source>
+        <translation>Publiczny URL:</translation>
+    </message>
+    <message>
+        <source>Accept untrusted certificates and unknown SSH host keys</source>
+        <translation>Akceptuj niezaufane certyfikaty i nieznane klucze hosta SSH</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Testuj połączenie</translation>
+    </message>
+    <message>
+        <source>Keychain error: %1</source>
+        <translation>Błąd pęku kluczy: %1</translation>
+    </message>
+    <message>
+        <source>default (%1)</source>
+        <translation>domyślny (%1)</translation>
+    </message>
+    <message>
+        <source>Password saved in the keychain.</source>
+        <translation>Hasło zapisane w pęku kluczy.</translation>
+    </message>
+    <message>
+        <source>Could not save the password: %1</source>
+        <translation>Nie udało się zapisać hasła: %1</translation>
+    </message>
+    <message>
+        <source>Fill in server, login and public URL.</source>
+        <translation>Uzupełnij serwer, login i publiczny URL.</translation>
+    </message>
+    <message>
+        <source>Connecting...</source>
+        <translation>Łączenie...</translation>
+    </message>
+    <message>
+        <source>OK: a test file was uploaded and removed.</source>
+        <translation>OK: plik testowy został wysłany i usunięty.</translation>
+    </message>
+</context>
+<context>
+    <name>RemoteUploadTool</name>
+    <message>
+        <source>Upload to Server</source>
+        <translation>Wyślij na serwer</translation>
+    </message>
+    <message>
+        <source>Upload the selection to the FTP/SFTP server</source>
+        <translation>Wyślij zaznaczenie na serwer FTP/SFTP</translation>
+    </message>
+</context>
+<context>
+    <name>RemoteUploader</name>
+    <message>
+        <source>Remote upload is not configured (server, login and public URL are required).</source>
+        <translation>Upload na serwer nie jest skonfigurowany (wymagane: serwer, login i publiczny URL).</translation>
+    </message>
+    <message>
+        <source>Could not encode the screenshot as %1.</source>
+        <translation>Nie udało się zapisać zrzutu jako %1.</translation>
+    </message>
+    <message>
+        <source>Could not read the password from the keychain: %1</source>
+        <translation>Nie udało się odczytać hasła z pęku kluczy: %1</translation>
+    </message>
+    <message>
+        <source>Upload failed: %1</source>
+        <translation>Wysyłanie nie powiodło się: %1</translation>
     </message>
 </context>
 </TS>

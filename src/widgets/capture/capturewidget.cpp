@@ -347,6 +347,9 @@ void CaptureWidget::initButtons()
 #ifdef ENABLE_IMGUR
             buttonList->removeOne(CaptureTool::TYPE_IMAGEUPLOADER);
 #endif
+#ifdef ENABLE_REMOTE_UPLOAD
+            buttonList->removeOne(CaptureTool::TYPE_REMOTE_UPLOAD);
+#endif
             buttonList->removeOne(CaptureTool::TYPE_OPEN_APP);
             buttonList->removeOne(CaptureTool::TYPE_PIN);
         }

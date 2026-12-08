@@ -112,6 +112,9 @@ add_subdirectory(core)
 add_subdirectory(utils)
 add_subdirectory(widgets)
 add_subdirectory(tools)
+if (ENABLE_REMOTE_UPLOAD)
+    add_subdirectory(remoteupload)
+endif()
 
 
 set(FLAMESHOT_TS_FILES
@@ -215,6 +218,12 @@ if (USE_KDSINGLEAPPLICATION)
           flameshot
           KDAB::kdsingleapplication
   )
+endif()
+
+if (ENABLE_REMOTE_UPLOAD)
+  find_package(CURL REQUIRED)
+  find_package(Qt6Keychain REQUIRED)
+  target_link_libraries(flameshot CURL::libcurl Qt6Keychain::Qt6Keychain)
 endif()
 
 if (USE_WAYLAND_CLIPBOARD)

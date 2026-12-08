@@ -154,6 +154,9 @@ static std::map<CaptureTool::Type, int> buttonTypeOrder
 
       { CaptureTool::TYPE_SIZEINCREASE, 22 },
       { CaptureTool::TYPE_SIZEDECREASE, 23 },
+#ifdef ENABLE_REMOTE_UPLOAD
+      { CaptureTool::TYPE_REMOTE_UPLOAD, 24 },
+#endif
 };
 
 int CaptureToolButton::getPriorityByButton(CaptureTool::Type b)
@@ -175,6 +178,9 @@ QList<CaptureTool::Type> CaptureToolButton::iterableButtonTypes = {
     CaptureTool::TYPE_EXIT,
 #ifdef ENABLE_IMGUR
     CaptureTool::TYPE_IMAGEUPLOADER,
+#endif
+#ifdef ENABLE_REMOTE_UPLOAD
+    CaptureTool::TYPE_REMOTE_UPLOAD,
 #endif
 #if !defined(Q_OS_MACOS)
     CaptureTool::TYPE_OPEN_APP,

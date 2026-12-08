@@ -7,6 +7,9 @@
 #include "config/generalconf.h"
 #include "config/shortcutswidget.h"
 #include "config/visualseditor.h"
+#ifdef ENABLE_REMOTE_UPLOAD
+#include "remoteupload/remoteuploadconf.h"
+#endif
 #include "utils/colorutils.h"
 #include "utils/confighandler.h"
 #include "utils/globalvalues.h"
@@ -89,6 +92,12 @@ ConfigWindow::ConfigWindow(QWidget* parent)
     shortcutsLayout->addWidget(m_shortcuts);
     m_tabWidget->addTab(
       m_shortcutsTab, QIcon(modifier + "shortcut.svg"), tr("Shortcuts"));
+
+#ifdef ENABLE_REMOTE_UPLOAD
+    m_tabWidget->addTab(new RemoteUploadConf(),
+                        QIcon(modifier + "cloud-upload.svg"),
+                        tr("Server Upload"));
+#endif
 
     // connect update sigslots
     connect(this,

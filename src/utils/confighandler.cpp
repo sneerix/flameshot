@@ -175,6 +175,9 @@ static QMap<QString, QSharedPointer<KeySequence>> recognizedShortcuts = {
 #ifdef ENABLE_IMGUR
     SHORTCUT("TYPE_IMAGEUPLOADER"       ,                           ),
 #endif
+#ifdef ENABLE_REMOTE_UPLOAD
+    SHORTCUT("TYPE_REMOTE_UPLOAD"       ,                           ),
+#endif
 #if !defined(Q_OS_MACOS)
     SHORTCUT("TYPE_OPEN_APP"            ,   "Ctrl+O"                ),
 #endif
