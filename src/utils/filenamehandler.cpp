@@ -7,8 +7,37 @@
 #include "utils/strfparse.h"
 
 #include <QDir>
+#include <QRandomGenerator>
 #include <exception>
 #include <locale>
+
+namespace {
+QString randomAlphanumeric(int length)
+{
+    static const QString alphabet = QStringLiteral(
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789");
+    QString result;
+    result.reserve(length);
+    for (int i = 0; i < length; ++i) {
+        result.append(
+          alphabet.at(QRandomGenerator::global()->bounded(alphabet.size())));
+    }
+    return result;
+}
+
+// Replaces every %K with its own random 8-character alphanumeric string
+QString replaceRandomTokens(QString name)
+{
+    const QString token = QStringLiteral("%K");
+    qsizetype pos = 0;
+    while ((pos = name.indexOf(token, pos)) != -1) {
+        const QString random = randomAlphanumeric(8);
+        name.replace(pos, token.size(), random);
+        pos += random.size();
+    }
+    return name;
+}
+}
 
 FileNameHandler::FileNameHandler(QObject* parent)
   : QObject(parent)
@@ -43,6 +72,7 @@ QString FileNameHandler::parseFilename(const QString& name)
 
     res =
       QString::fromStdString(strfparse::format_time_string(name.toStdString()));
+    res = replaceRandomTokens(res);
 
     // add the parsed pattern in a correct format for the filesystem
     res = res.replace(QLatin1String("/"), QStringLiteral("⁄"))
